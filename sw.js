@@ -1,4 +1,4 @@
-const C='jar-pwa-v28-flat-white';
+const C='jar-pwa-v29-ph';
 const A=['./','./index.html','./manifest.webmanifest','./icon-192-flat-white-v28.png','./icon-512-flat-white-v28.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(v=>v.startsWith('jar-pwa-')&&v!==C).map(v=>caches.delete(v)))).then(()=>self.clients.claim())));
